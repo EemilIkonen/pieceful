@@ -50,15 +50,14 @@ The user picks a photo of one LEGO item and sees what it is and what it is worth
 | No color predicted | A part candidate with no color | Price for all colors, with the "Any color" label |
 | No price data | BrickLink has no sales or listings for a figure | "No sales in the last 6 months" (or "None listed") for that figure; the other figures are still shown |
 | Unknown to BrickLink | BrickLink does not know the item number | "No BrickLink price for this item" and the BrickLink link if available |
-| Pricing unavailable, cached data exists | BrickLink error or quota exhausted | The cached price with "Prices as of <time>" and a notice that it may be outdated |
-| Pricing unavailable, no cached data | Same | "Price unavailable right now." The recognition result is still shown |
+| Pricing unavailable | BrickLink error or quota exhausted | "Price unavailable right now." The recognition result is still shown. An expired cached price is never shown (BrickLink's freshness limit) |
 
 The score thresholds (0.5 and 0.7) are configuration values.
 
 ### Price endpoint (backend)
 - **Input:** item type, item number, optional color ID. The input is validated (known item type, item number format, integer color ID). Invalid input is rejected without a BrickLink call.
-- **Output:** the four price figures (new/used × sold/listed) with their sale or listing counts, the fetch time, and whether the data is stale.
-- **Cache:** results are cached in the shared price cache for **24 hours** (configurable), keyed by item type, item number, color, condition, guide type, region, currency, and VAT mode.
+- **Output:** the four price figures (new/used × sold/listed) with their sale or listing counts, and the fetch time.
+- **Cache:** results are cached in the shared price cache for **12 hours** (configurable), keyed by item type, item number, color, condition, guide type, region, currency, and VAT mode.
 - **One fetch per key:** concurrent requests for the same uncached key cause one set of BrickLink calls.
 - **Empty results are cached:** "no price data" and "unknown item" results are cached like any other result.
 - Per-client throttling is added with the Deploy + accounts milestone (see the [roadmap](../../roadmap.md)).
@@ -76,18 +75,18 @@ Nothing about a scan is stored. The image never reaches the backend. The only se
 - [ ] Network errors, `5xx`, and `429` from Brickognize show the unavailable state. No request is retried automatically, and retry is possible only after the backoff delay.
 - [ ] The price card shows the headline (used, sold `avg_price`, EUR, `region=eu`, `vat=N`), the other three figures, the sales counts, the "Prices as of" time, and the BrickLink link.
 - [ ] A part with no predicted color is priced without a color filter and labeled "Any color".
-- [ ] A repeated price request within 24 hours makes no BrickLink call and responds within 300 ms (NFR-02).
+- [ ] A repeated price request within 12 hours makes no BrickLink call and responds within 300 ms (NFR-02).
 - [ ] Two concurrent requests for the same uncached key cause one set of BrickLink calls.
 - [ ] A "no price data" result is cached; repeating the request makes no BrickLink call.
 - [ ] Invalid item type, item number, or color ID returns `400` without a BrickLink call.
-- [ ] When BrickLink fails, a cached price is shown with the outdated notice; without one, "Price unavailable right now" is shown together with the recognition result.
+- [ ] When BrickLink fails or the quota is used up, "Price unavailable right now" is shown together with the recognition result, even if an expired price is cached.
 - [ ] The backend never receives image data and stores nothing about the scan.
 - [ ] The end-to-end time from upload to price is measured once on a throttled 4G profile and recorded against NFR-02.
 - [ ] All tests use recorded fixtures; none call Brickognize or BrickLink.
 
 ## Third-party load
 - **Brickognize:** one `POST /predict/` per uploaded image, with a JPEG of at most 1024 px. At most one request in flight per user. No automatic retries; backoff after errors and `429`. Swapping candidates reuses the stored list. Catalog thumbnails are cached in the browser as set in the [architecture](../../architecture.md#cross-cutting-constraints).
-- **BrickLink:** only the selected candidate is priced. A cache miss costs up to 4 price-guide calls (new/used × sold/listed); a cache hit costs none. Other candidates cost calls only when the user selects them. Results are shared across users and cached for 24 hours, empty results included, with one fetch per key. See the [BrickLink usage budget](../../architecture.md#bricklink-usage-budget).
+- **BrickLink:** only the selected candidate is priced. A cache miss costs up to 4 price-guide calls (new/used × sold/listed); a cache hit costs none. Other candidates cost calls only when the user selects them. Results are shared across users and cached for 12 hours, empty results included, with one fetch per key. See the [BrickLink usage budget](../../architecture.md#bricklink-usage-budget).
 
 ## Out of scope
 - Camera capture (F-02), live scan (F-03), several items per photo (F-04).

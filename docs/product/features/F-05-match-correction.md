@@ -73,8 +73,7 @@ Item lookups, known colors, and the color list come from the BrickLink catalog t
 | Known colors | `GET /items/{type}/{no}/colors` | "Other color" list for one part |
 | Color list | `GET /colors` | Color names and swatches (`color_code`) |
 
-- Results are cached server-side and shared across users for **7 days** (configurable). Catalog data changes rarely.
-- "Not found" results are cached for 24 hours, so a newly added catalog item becomes available within a day.
+- Results are cached server-side and shared across users (configurable): item lookup and "not found" for **6 hours**, known colors and the color list for **24 hours**. These are BrickLink's freshness limits for item content and other content.
 - Concurrent requests for the same uncached key cause one BrickLink call.
 - Input is validated as for prices (known item type, item number format). Invalid input is rejected without a BrickLink call.
 
@@ -100,7 +99,7 @@ Item lookups, known colors, and the color list come from the BrickLink catalog t
 - [ ] Item number entry finds a known part, minifigure, and set, and shows the not-found message for an unknown number without changing the selection.
 - [ ] Selecting several candidates within 300 ms of each other requests a price only for the last one.
 - [ ] Returning to a selection already priced in this scan makes no price request.
-- [ ] A repeated catalog lookup (item, known colors, color list) within 7 days makes no BrickLink call; a repeated "not found" within 24 hours makes none.
+- [ ] A repeated item lookup or "not found" within 6 hours, or a repeated known-colors or color-list request within 24 hours, makes no BrickLink call.
 - [ ] Two concurrent catalog lookups for the same uncached key cause one BrickLink call.
 - [ ] Invalid item type or item number in a lookup returns `400` without a BrickLink call.
 - [ ] The scan result in the browser holds the fields listed under [What a scan keeps](#what-a-scan-keeps).
@@ -109,7 +108,7 @@ Item lookups, known colors, and the color list come from the BrickLink catalog t
 ## Third-party load
 - **Brickognize:** corrections cost nothing; F-05 adds no Brickognize requests. Scanning again is a new scan under the F-01 rules. No feedback requests are sent.
 - **BrickLink, prices:** each newly selected item and color is one price lookup through the shared cache (up to 4 calls on a miss, none on a hit). Debouncing and per-scan reuse keep quick swapping from causing calls for items the user passed over.
-- **BrickLink, catalog:** "Other color" costs one known-colors call per part, only when the list is opened and not cached. Item number entry costs one item call per number on a miss. The color list is one call per 7 days for all users. All catalog results are cached for 7 days, "not found" for 24 hours, with one fetch per key. See the [BrickLink usage budget](../../architecture.md#bricklink-usage-budget).
+- **BrickLink, catalog:** "Other color" costs one known-colors call per part, only when the list is opened and not cached. Item number entry costs one item call per number on a miss. The color list is one call per day for all users. Item lookups and "not found" are cached for 6 hours, known colors and the color list for 24 hours, with one fetch per key. See the [BrickLink usage budget](../../architecture.md#bricklink-usage-budget).
 
 ## Out of scope
 - **Feedback to Brickognize.** Deferred until risk R-04 is settled (terms and the deprecated `/feedback/` endpoints). The scan keeps `listing_id`, so feedback can be added without a data migration.

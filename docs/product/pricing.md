@@ -14,10 +14,10 @@ Prices come from the BrickLink price guide, fetched by the backend.
 - **Currency:** BrickLink returns prices in the requested currency, so every currency has data whenever the item has any (**to verify** in spike S-00).
 - **No color:** when no color is known for a part, the price covers all colors and is labeled "Any color".
 - **Caching:** price guide results are cached on the server and shared across users, keyed by item, color, condition, guide type, region, currency, and VAT mode. This keeps BrickLink load low.
-  - Lifetime: 24 hours (configurable). An expired entry is refreshed on the next request; there is no background refresh.
+  - Lifetime: 12 hours (configurable). BrickLink's terms allow shown price data to be at most 24 hours older than on its website, so the default keeps a margin. An expired entry is refreshed on the next request; there is no background refresh.
   - Empty results ("no price data", "unknown item") are cached like any other result.
   - Concurrent requests for the same uncached key cause one BrickLink fetch.
-  - When BrickLink is unavailable, an expired entry is served with a notice instead of an error.
+  - When BrickLink is unavailable or the quota is used up, an expired entry is **not** served: the card shows "Price unavailable". Prices are never stored on saved entries; they are fetched through this cache when shown.
 - **Freshness:** every price shows when its data was fetched ("Prices as of <time>").
 - **No price data:** a figure with no sales or listings is shown as such ("No sales in the last 6 months", "None listed"); the other figures are still shown.
 

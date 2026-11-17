@@ -52,10 +52,10 @@ These apply from the first increment, so later features do not require rework.
 - **Client-generated IDs:** the client creates UUIDs for scans and inventory entries, and write endpoints are idempotent. This keeps offline scanning possible later.
 - **Request deduplication:** identical in-flight requests (same item, color, and parameters) are merged, both in the client and on the server.
 - **Throttling and backoff:** the client throttles calls to Brickognize and the API, and backs off on errors and `429` responses.
-- **Catalog images:** the service worker caches catalog images cache-first for about 30 days and revalidates with `ETag`. These are Brickognize catalog images, and BrickLink thumbnails for items the user enters by number (F-05). The server stores no images.
+- **Catalog images:** the service worker caches catalog images cache-first and revalidates with `ETag`. Brickognize catalog images are kept for about 30 days. BrickLink thumbnails (items the user enters by number, F-05) are kept for at most 6 hours, the BrickLink limit for images. The server stores no images.
 - **Recognize once:** a crop is sent to Brickognize once. Swapping to another candidate reuses the stored candidate list.
 - **Price cache:** BrickLink price-guide results are cached server-side in a PostgreSQL table with TTL columns, shared across users. No separate cache service for the MVP.
-- **Catalog cache:** BrickLink catalog results (item lookup, known colors, color list) are cached the same way for 7 days, and "not found" results for 24 hours (both configurable), with one fetch per key. Catalog data changes rarely.
+- **Catalog cache:** BrickLink catalog results are cached the same way (configurable, one fetch per key): item lookup and "not found" results for 6 hours, known colors and the color list for 24 hours. These are the BrickLink freshness limits (item content 6 hours, other content 24 hours) and are not to be exceeded.
 
 ## BrickLink usage budget
 | Item | Value |
@@ -63,9 +63,10 @@ These apply from the first increment, so later features do not require rework.
 | Daily API call limit | 5,000 calls per day (**to verify**) |
 | Calls per uncached item + color | Up to 4 (new / used × sold / for sale) |
 | Uncached items per day | About 1,250 at the limit above, less the catalog calls below |
-| Catalog calls | Known colors: 1 per part, only when the user opens "Other color". Item lookup: 1 per item number entered. Color list: 1 per cache lifetime for all users. All cached for 7 days ("not found" for 24 hours) |
+| Catalog calls | Known colors: 1 per part, only when the user opens "Other color". Item lookup: 1 per item number entered. Color list: 1 per cache lifetime for all users. Cached for 6 hours (item lookup, "not found") or 24 hours (known colors, color list) |
 | Tokens | IP-bound: development, CI, and production each need their own registration |
-| Quota exhausted | Serve cached (stale) prices with a notice; never retry in a loop |
+| Quota exhausted | Show "Price unavailable" (an expired price is never served, see [pricing](product/pricing.md)); never retry in a loop |
+| API key | One app key, registered to the owner and shared by all users. Per-user keys are not practical: each user would need a BrickLink seller account. The backend needs a static egress IP |
 
 Only the top-ranked candidate is priced right away. Other candidates are priced when the user swaps to them. After a correction, the price request waits until the selection has been stable for about 300 ms, and prices already fetched for a scan are reused ([F-05](product/features/F-05-match-correction.md)).
 
