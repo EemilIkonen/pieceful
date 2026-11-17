@@ -104,7 +104,7 @@ Like the waitlist (F-07): saved on the server for the user, with every change sa
 - **BrickLink, catalog:** "Change item" costs one item lookup per number entered and one known-colors lookup per part, as in F-05, cached the same way. See the [BrickLink usage budget](../../architecture.md#bricklink-usage-budget).
 
 ## Out of scope
-- Groups: user-named collections and grouping the list by them (F-09). The list has no group-by view.
+- Groups: named labels on entries, the bulk "Add to group" / "Remove from group" actions, and the Group filter (F-09). The list has no group-by view.
 - Which entries are used for which minifigure or set, and any "allocated" or "free" quantity (F-10). Quantity is the total owned.
 - A separate storage location field. Notes cover it for now.
 - Inventory total, collection value, price history, and sorting by price.

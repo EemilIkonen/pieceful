@@ -67,7 +67,7 @@ Tapping a row opens its price card with the "Wrong item?" control, so the full [
 - **Delete**, with undo.
 - **Add to inventory** for the selection. Without a selection, "Add all to inventory" is offered.
 
-Changing a target or a group in bulk is not part of F-07 (see [Out of scope](#out-of-scope)).
+Changing a target in bulk is not part of F-07, and the waitlist has no groups (see [Out of scope](#out-of-scope)).
 
 ### Prices
 - A row's price is the headline price for its condition: the 6-month sold average ([pricing rules](../pricing.md)). The line price is that price times the quantity.
@@ -140,7 +140,7 @@ An entry keeps no photo and no price.
 
 ## Out of scope
 - The inventory itself: entry format, notes, sorting, grouping, and how a merge treats an existing entry (F-08).
-- Groups (F-09) and changing a target or group in bulk. Bulk target and group actions come with F-10 and F-09.
+- Groups (F-09) and changing a target or group in bulk. Groups are set on inventory entries only, so the waitlist has no group actions; bulk target actions come with F-10.
 - How targets are suggested (F-10).
 - Sorting and filtering the waitlist.
 - More than one waitlist, and sharing a waitlist.
