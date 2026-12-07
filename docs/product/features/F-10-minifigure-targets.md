@@ -121,7 +121,7 @@ Saved on the server, change by change, as for the waitlist (F-07). A failed save
 - Alternate parts that the catalog lists for a slot.
 - More than one in-progress target for the same figure, and a target priority order or pinning.
 - Filing targets in groups (F-09), a collection or target value, and price history.
-- Export of the missing parts (F-11).
+- Export of the missing parts is [F-11](F-11-export.md).
 - Settings for the suggestion strategy (F-12).
 
 ## Open questions

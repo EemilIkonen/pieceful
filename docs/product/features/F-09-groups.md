@@ -91,7 +91,7 @@ None. Groups are the user's own labels and make no Brickognize or BrickLink requ
 - Groups on waitlist entries, or choosing a group when adding to the inventory.
 - A group value or total price. Prices are not stored, and an inventory total is not offered (F-08).
 - Sharing groups between users, manual ordering of groups, and group descriptions or icons.
-- Including groups in an export (F-11 decides this).
+- Exporting groups in a spreadsheet format. The full JSON export ([F-11](F-11-export.md)) includes groups.
 
 ## Open questions
 - **Maximum sizes.** The group name length, the number of groups per user, and the palette are set in the architecture.
