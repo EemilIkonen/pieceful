@@ -10,6 +10,7 @@ An ADR records **one** significant decision: the context, the options considered
 | [0001](0001-license.md) | License: PolyForm Noncommercial 1.0.0 | Accepted |
 | [0002](0002-baseline-stack.md) | Baseline stack and tooling | Accepted |
 | [0003](0003-browser-side-recognition.md) | Recognition is called from the browser | Accepted |
+| [0004](0004-verification-and-enforcement.md) | Verification and enforcement | Accepted |
 
 ## Lifecycle
 1. **Proposed:** drafted with `/adr` from [the template](0000-template.md). Open questions go to the owner.

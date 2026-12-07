@@ -16,7 +16,8 @@ One or two sentences: what this task delivers and why.
 - … (anything nearby that must *not* be changed)
 
 ## Acceptance criteria
-- [ ] Testable statement…
+Number each criterion (`AC1`, `AC2`, …). A test names the criterion it proves (for example `M1-001-AC1`); a criterion only a person can judge is tagged `manual`.
+- [ ] AC1: Testable statement…
 
 ## Test plan
 - Unit / integration / E2E tests to add, and how to verify by hand.
