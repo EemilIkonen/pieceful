@@ -34,7 +34,7 @@ Each feature gets a spec in [`features/`](features/README.md). The order of mile
 | F-09 | Groups | Named, colored labels on inventory entries: many groups per entry, whole-entry membership, no nesting. Set one by one or in bulk; the inventory list can be filtered by group |
 | F-10 | Minifigure targets and auto-assignment | Pick minifigures to build; scanned parts are suggested toward the figure they complete; "Mark as built" turns allocated parts into a finished figure. Rules in [target assignment](target-assignment.md) |
 | F-11 | Export | A versioned JSON file with everything the user owns; BrickLink wanted-list XML of a target's missing parts, or of all in-progress targets combined |
-| F-12 | Settings | Region, currency, VAT, headline price, default condition, auto-assignment strategy |
+| F-12 | Settings | Region, currency, VAT, headline condition, default condition for new scans, target-suggestion strategy, scan feedback. Short fixed choices, saved per user |
 | F-13 | Accounts | Email + password, Google sign-in; required from closed alpha 1 |
 
 ## Non-functional requirements

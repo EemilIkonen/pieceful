@@ -17,7 +17,7 @@ One file per feature: `F-xx-short-name.md`, using the template below. Features a
 | F-09 | [Groups](F-09-groups.md) | Draft |
 | F-10 | [Minifigure targets](F-10-minifigure-targets.md) | Draft; rules in [target assignment](../target-assignment.md) |
 | F-11 | [Export](F-11-export.md) | Draft |
-| F-12 | Settings | not written |
+| F-12 | [Settings](F-12-settings.md) | Draft |
 | F-13 | Accounts | not written |
 
 ## Template
