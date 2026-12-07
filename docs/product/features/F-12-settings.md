@@ -28,7 +28,7 @@ The choices for region, currency, and VAT are short on purpose: every combinatio
 
 ### What each setting does
 - **Region** maps to the BrickLink price guide's region (EU = `region=eu`, North America = `region=north_america`, Worldwide = no region filter; the values are **to verify** in spike S-00). **Currency** maps to `currency_code`, and **VAT** to `vat=Y` (included) or `vat=N` (excluded). The price card shows the active parameters in small text, for example "EU sellers, EUR, excl. VAT" ([F-01](F-01-image-upload.md)).
-- **Price shown first** picks which condition is the headline price on the price card, in the waitlist, and in the inventory. The other condition is still shown. Both conditions are already in the price cache, so changing this costs no BrickLink calls.
+- **Price shown first** picks which condition is the headline price on the **price card** ([F-01](F-01-image-upload.md)), including a card opened from the waitlist or the inventory. The other condition is still shown on the card. Rows in the waitlist and the inventory are different: they show the price for the entry's own condition ([F-07](F-07-waitlist.md), [F-08](F-08-inventory.md)), so this setting does not change them. Both conditions are already in the price cache, so changing this costs no BrickLink calls.
 - **Default condition for new scans** is the condition a new waitlist entry starts with ([F-07](F-07-waitlist.md)). It does not change existing entries.
 - **Scan feedback** is the confirmation for each item recognized in live scan ([F-03](F-03-live-scan.md)). **Auto** gives a short haptic pulse where the device supports it, and otherwise a short beep. **Haptic** and **Sound** use only that one, and **Off** gives none. Where a device does not support the chosen kind, nothing is given.
 - **Target suggestions** sets the strategy of [target assignment](../target-assignment.md#auto-assignment-decided). **Off** shows no suggestion on waitlist entries; allocating by hand and "Use pieces you already own" still work ([F-10](F-10-minifigure-targets.md)).
@@ -54,7 +54,7 @@ Sections in the order of the table above, one control per setting. Below them: *
 - [ ] Settings shows exactly the settings in the table, each with its choices and default, and a new user starts with the defaults.
 - [ ] A change is saved at once on the server and applies on another device after the next load.
 - [ ] Changing region, currency, or VAT requests prices for the new parameters through the shared price cache, never converts prices in the browser, and the price card shows the active parameters.
-- [ ] Changing the headline condition changes the headline price on the price card, waitlist, and inventory without any BrickLink request.
+- [ ] Changing the headline condition changes the headline price on the price card without any BrickLink request, and does not change the price shown on a waitlist or inventory row, which follows the entry's own condition.
 - [ ] The default condition applies to new waitlist entries only and leaves existing entries unchanged.
 - [ ] "Target suggestions: Off" removes suggestions from waitlist entries and does not change allocation by hand or "Use pieces you already own". "Highest value first" and "Closest to completion first" follow the rules in the target assignment doc.
 - [ ] Scan feedback follows the chosen setting, and a device that does not support the chosen kind gives none and says so in Settings.

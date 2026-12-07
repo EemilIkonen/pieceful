@@ -49,7 +49,7 @@ sequenceDiagram
 ## Cross-cutting constraints
 These apply from the first increment, so later features do not require rework.
 - **User-owned data model:** every user-data table has an owner from the start, even before accounts exist. Adding authentication must not require a data migration.
-- **Client-generated IDs:** the client creates UUIDs for scans and inventory entries, and write endpoints are idempotent. This keeps offline scanning possible later.
+- **Client-generated IDs:** the client creates UUIDs for waitlist entries, inventory entries, groups, targets, and allocations, and write endpoints are idempotent. This keeps offline scanning possible later.
 - **Request deduplication:** identical in-flight requests (same item, color, and parameters) are merged, both in the client and on the server.
 - **Throttling and backoff:** the client throttles calls to Brickognize and the API, and backs off on errors and `429` responses.
 - **Catalog images:** the service worker caches catalog images cache-first and revalidates with `ETag`. Brickognize catalog images are kept for about 30 days. BrickLink thumbnails (items the user enters by number, F-05) are kept for at most 6 hours, the BrickLink limit for images. The server stores no images.

@@ -35,8 +35,9 @@ Every document starts with a status line:
 | **Candidate** | One of the ranked matches Brickognize returns for a scan |
 | **Waitlist** | Scanned items waiting for review before they enter the inventory |
 | **Inventory entry** | An owned item, identified by its inventory key, with quantity and notes |
-| **Group** | A user-named collection of inventory entries |
+| **Group** | A named, colored label on inventory entries. An entry can be in several groups; groups do not nest and do not split a quantity |
 | **Target** | A catalog item the user is completing (e.g. a minifig) |
+| **Allocation** | A quantity of one inventory entry reserved for one slot of a target. Progress counts allocations only |
 | **Slot** | One required component of a target, filled by a part *or a whole item* (e.g. a fig filling a CMF set) |
 | **Sold / listed price** | BrickLink price guide: average of sales in the last 6 months / of items currently for sale |
 | **ADR** | Architecture Decision Record: a short document recording one decision and why |

@@ -6,7 +6,7 @@ Prices come from the BrickLink price guide, fetched by the backend.
 
 ## Decided
 - **Shown for every item:** new and used, each as **sold** (average of the last 6 months) and **listed** (current items for sale).
-- **Headline price:** the 6-month sold average for the condition chosen in Settings (used until Settings exist). It uses BrickLink's `avg_price`, where each sale counts once, so a single bulk lot cannot dominate it. `qty_avg_price` is not used.
+- **Headline price:** the 6-month sold average for the condition chosen in Settings ("Price shown first", [F-12](features/F-12-settings.md); used until Settings exist). It uses BrickLink's `avg_price`, where each sale counts once, so a single bulk lot cannot dominate it. `qty_avg_price` is not used.
 - **Warnings** on the headline price, for the condition it shows. Both thresholds are configuration values:
   - **Sold and listed disagree:** the sold average and the listing average are more than **50% apart**, measured from the lower of the two: (higher − lower) ÷ lower > 0.5, in either direction. Shown only when both averages exist. Example text: "Listed prices are much higher than recent sales."
   - **Few sales:** fewer than **3 sales** in the 6 months. Example text: "Based on only 2 sales." The sales count is always shown next to the price (F-01); the warning only draws attention to a low count. Rare parts may sell rarely but list high, so a higher bar would warn on too many valid prices. No sales at all is not a warning but the "No sales in the last 6 months" state below.

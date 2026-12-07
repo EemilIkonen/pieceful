@@ -30,7 +30,7 @@ When a part is scanned, the app suggests one target for it. The suggestion is sh
 
 The other choices of the setting: **Highest value first** skips step 1 and ranks the candidates by completed value, with ties going to the target closest to completion and then the one created first; **Off** makes no suggestion.
 
-**Value.** The completed value of a target is the price of the target's own catalog item (the figure, not the sum of its parts), for the condition set in Settings. It costs one price lookup per candidate target, through the shared price cache. A target whose price is unavailable ranks last on value.
+**Value.** The completed value of a target is the price of the target's own catalog item (the figure, not the sum of its parts), for the headline condition ("Price shown first" in Settings, [F-12](features/F-12-settings.md)). It costs one price lookup per candidate target, through the shared price cache. A target whose price is unavailable ranks last on value.
 
 **Quantity.** An entry with quantity above 1 is suggested to one target for at most that target's remaining need. The rest of the quantity stays free; it is not split across several targets.
 
