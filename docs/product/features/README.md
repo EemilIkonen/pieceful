@@ -7,9 +7,9 @@ One file per feature: `F-xx-short-name.md`, using the template below. Features a
 | ID | Spec | Status |
 |---|---|---|
 | F-01 | [Image upload → price card](F-01-image-upload.md) | Draft |
-| F-02 | Manual capture | not written |
-| F-03 | Live scan | not written |
-| F-04 | Several parts per photo | not written |
+| F-02 | [Manual capture](F-02-manual-capture.md) | Draft |
+| F-03 | [Live scan](F-03-live-scan.md) | Draft; feasibility in spike S-01 |
+| F-04 | [Several parts per photo](F-04-several-parts.md) | Draft; approach pending spike S-02 |
 | F-05 | [Match correction](F-05-match-correction.md) | Draft |
 | F-06 | Pricing | see [pricing rules](../pricing.md) |
 | F-07 | [Waitlist](F-07-waitlist.md) | Draft |
